@@ -3,15 +3,16 @@ from rest_framework.pagination import PageNumberPagination
 
 class OptionalPageNumberPagination(PageNumberPagination):
     """
-    صفحه‌بندی سازگار با کلاینت‌های فعلی.
+    Pagination that is compatible with existing clients.
 
-    - بدون پارامتر ``page`` یا ``page_size``: همان لیست ساده‌ی قبلی برمی‌گردد.
-    - با ``?page=2`` یا ``?page_size=10``: پاسخ صفحه‌بندی‌شده
-      (count / next / previous / results).
+    - Without the ``page`` or ``page_size`` parameter: returns the same
+    simple list as before.
+    - With ``?page=2`` or ``?page_size=10``: returns a paginated response
+    (count / next / previous / results).
 
-    اگر خواستید صفحه‌بندی همیشه فعال باشد، ``paginate_by_default = True``
-    بگذارید (در این حالت تست‌هایی که لیست ساده انتظار دارند باید
-    به ``response.data["results"]`` تغییر کنند).
+    To enable pagination by default, set ``paginate_by_default = True``.
+    (In this case, tests that expect a simple list must be updated to use
+    ``response.data["results"]`` instead.)
     """
 
     page_size = 20
