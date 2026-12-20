@@ -2,8 +2,6 @@ from django.core.validators import MinValueValidator
 from django.db import models
 from django.utils import timezone
 
-import jdatetime
-
 from apps.accounts.models import UserProfile
 from apps.orders.models import Order
 
@@ -80,11 +78,3 @@ class Payment(models.Model):
             f"{self.customer}\t"
             f"{self.ref_id}"
         )
-
-    def payment_register_date_jalali_type(self):
-        return jdatetime.datetime.fromgregorian(
-            datetime=self.register_date
-        )
-
-    payment_register_date_jalali_type.short_description = "زمان انتشار"
-
